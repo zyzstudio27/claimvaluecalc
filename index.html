@@ -31,7 +31,7 @@
                     <a href="#calculator" class="text-slate-600 hover:text-blue-600 font-medium">Calculator</a>
                     <a href="#how-it-works" class="text-slate-600 hover:text-blue-600 font-medium">How It Works</a>
                     <a href="#faq" class="text-slate-600 hover:text-blue-600 font-medium">FAQ</a>
-                    <a href="#guides" class="text-slate-600 hover:text-blue-600 font-medium">Guides</a>
+                    <a href="guides/index.html" class="text-slate-600 hover:text-blue-600 font-medium">Guides</a>
                     <a href="about.html" class="text-slate-600 hover:text-blue-600 font-medium">About</a>
                     <a href="contact.html" class="text-slate-600 hover:text-blue-600 font-medium">Contact</a>
                 </div>
@@ -140,39 +140,96 @@
             </div>
         </section>
 
+        <section id="using-the-calculator" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 mb-12 space-y-6">
+            <h2 class="text-2xl font-bold text-slate-900">How to Use This Calculator, Step by Step</h2>
+            <ol class="list-decimal pl-6 space-y-3 text-slate-600 leading-relaxed">
+                <li><strong>Add up your medical bills.</strong> Use the total billed amount so far: ambulance, emergency room, hospital, surgery, follow-up visits, physical therapy and prescriptions. If treatment is still going, the number will grow — run the calculator again later rather than treating today's figure as final.</li>
+                <li><strong>Enter lost wages.</strong> The income you actually lost because of the injury: missed shifts, used-up sick days, and, if you are self-employed, the work you can document turning down. Keep pay stubs or an employer letter; adjusters pay for what you can prove.</li>
+                <li><strong>Add property damage.</strong> Car repairs or the car's value if it was totaled, plus damaged personal items. This field is optional, and property claims are often settled separately from injury claims.</li>
+                <li><strong>Pick the injury severity that honestly fits.</strong> Minor (1.5x) means soft-tissue injuries and a quick recovery; moderate (2.5x) covers things like fractures and a course of physical therapy; severe (4x) usually involves surgery or lasting limitations; catastrophic (5x) means permanent disability. Our <a href="guides/pain-and-suffering-multiplier.html" class="text-blue-600 underline">multiplier guide</a> explains what moves a case between levels.</li>
+                <li><strong>Set your share of fault.</strong> If the other driver was entirely to blame, leave it at 0%. If you may share some blame — speeding slightly, a late signal — slide it to a realistic percentage. The estimate falls by that percentage, exactly as it would in most states; see the <a href="guides/comparative-fault.html" class="text-blue-600 underline">comparative fault guide</a>.</li>
+                <li><strong>Read the range, not a single number.</strong> The result is shown as a range (±15%) because real settlements turn on evidence, policy limits and negotiation. Treat the low end as a cautious floor for a well-documented claim, not a promise.</li>
+            </ol>
+            <h3 class="text-lg font-bold text-slate-900 pt-2">A worked example</h3>
+            <p class="text-slate-600 leading-relaxed">Say you were rear-ended and treated for a fractured wrist: <strong>$15,000</strong> in medical bills, <strong>$3,500</strong> in lost wages, <strong>$4,000</strong> in car repairs, a moderate injury (2.5x multiplier) and 10% fault because one brake light was out.</p>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm border border-slate-200">
+                    <thead><tr class="bg-slate-50"><th class="text-left p-3 border-b border-slate-200">Step</th><th class="text-left p-3 border-b border-slate-200">Math</th><th class="text-left p-3 border-b border-slate-200">Amount</th></tr></thead>
+                    <tbody>
+                        <tr><td class="p-3 border-b border-slate-100">Pain and suffering</td><td class="p-3 border-b border-slate-100">$15,000 medical bills × 2.5</td><td class="p-3 border-b border-slate-100">$37,500</td></tr>
+                        <tr><td class="p-3 border-b border-slate-100">Gross claim value</td><td class="p-3 border-b border-slate-100">$15,000 + $3,500 + $4,000 + $37,500</td><td class="p-3 border-b border-slate-100">$60,000</td></tr>
+                        <tr><td class="p-3 border-b border-slate-100">After 10% fault</td><td class="p-3 border-b border-slate-100">$60,000 × 0.90</td><td class="p-3 border-b border-slate-100">$54,000</td></tr>
+                        <tr><td class="p-3">Estimated range (±15%)</td><td class="p-3">$54,000 × 0.85 to $54,000 × 1.15</td><td class="p-3"><strong>$45,900 – $62,100</strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-slate-600 leading-relaxed">Try those exact numbers in the calculator above — you will get the same range. That transparency is deliberate: you should always be able to see where an estimate comes from.</p>
+            <h3 class="text-lg font-bold text-slate-900 pt-2">Methodology, assumptions and limitations</h3>
+            <ul class="list-disc pl-6 space-y-2 text-slate-600 leading-relaxed">
+                <li><strong>Multiplier base.</strong> Pain and suffering is calculated from medical bills only. Some adjusters and lawyers apply a multiplier to a broader set of losses; using medical bills alone keeps the estimate conservative and easy to audit.</li>
+                <li><strong>Policy limits are not included.</strong> If the at-fault driver carries only a small policy, the amount actually available can be far below the claim's value. Our <a href="guides/what-insurance-covers.html" class="text-blue-600 underline">insurance guide</a> explains limits and uninsured/underinsured motorist coverage.</li>
+                <li><strong>Future losses are not included</strong> unless you add them yourself: future surgery, long-term care or reduced earning capacity can be the largest part of a serious claim and need professional valuation.</li>
+                <li><strong>Fault is capped at 50% here.</strong> In some states, being more than half at fault can bar recovery entirely, and in a few states any fault at all can. The rules vary by state — check yours.</li>
+                <li><strong>Gross, not net.</strong> The estimate is before attorney fees, medical liens or payback claims from health insurers, which can take a real share of a settlement. See <a href="guides/medical-bills-in-a-settlement.html" class="text-blue-600 underline">how medical bills affect a settlement</a>.</li>
+                <li><strong>Evidence quality matters.</strong> Gaps in treatment, missing records or a recorded statement that hurts you can pull a real offer below the range; strong documentation and a credible story can push it above.</li>
+            </ul>
+            <p class="text-slate-600 leading-relaxed">This page is educational information, not legal advice. Deadlines to file vary by state and missing one can end a claim entirely, so check your deadline early — our <a href="guides/deadlines-by-state.html" class="text-blue-600 underline">deadlines guide</a> explains how they work in general terms.</p>
+        </section>
+
         <section id="guides" class="mb-12">
             <h2 class="text-2xl font-bold text-slate-900 mb-6 text-center">Guides</h2>
-            <p class="text-slate-600 leading-relaxed text-center max-w-2xl mx-auto mb-8">Short, plain-English guides on how injury claims work in the U.S. — written to go with the calculator above.</p>
+            <p class="text-slate-600 leading-relaxed text-center max-w-2xl mx-auto mb-8">Plain-English guides on how injury claims work in the U.S. — written to go with the calculator above. <a href="guides/index.html" class="text-blue-600 underline font-semibold">Browse all ten guides</a>.</p>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <a href="guides/how-claims-are-calculated.html" class="block bg-slate-50 p-5 rounded-xl border border-slate-200 hover:border-blue-300 hover:shadow-sm transition">
                     <h3 class="text-base font-bold text-slate-900 mb-2">How Is a Personal Injury Claim Calculated in the U.S.?</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">Learn how lawyers and insurers use the multiplier method, step by step, with a worked example.</p>
+                    <p class="text-sm text-slate-600 leading-relaxed">The multiplier method step by step, with a worked example you can check against the calculator.</p>
+                    <span class="text-sm font-semibold text-blue-600 mt-3 inline-block">Read the guide &rarr;</span>
+                </a>
+                <a href="guides/pain-and-suffering-multiplier.html" class="block bg-slate-50 p-5 rounded-xl border border-slate-200 hover:border-blue-300 hover:shadow-sm transition">
+                    <h3 class="text-base font-bold text-slate-900 mb-2">Pain and Suffering Multiplier: How 1.5x to 5x Is Chosen</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">What pushes the multiplier up or down, with the same medical bills priced at every level.</p>
+                    <span class="text-sm font-semibold text-blue-600 mt-3 inline-block">Read the guide &rarr;</span>
+                </a>
+                <a href="guides/comparative-fault.html" class="block bg-slate-50 p-5 rounded-xl border border-slate-200 hover:border-blue-300 hover:shadow-sm transition">
+                    <h3 class="text-base font-bold text-slate-900 mb-2">Comparative Fault: How Your Share of Blame Reduces Your Settlement</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Why 10% or 25% fault matters so much, and how fault percentages get argued.</p>
+                    <span class="text-sm font-semibold text-blue-600 mt-3 inline-block">Read the guide &rarr;</span>
+                </a>
+                <a href="guides/medical-bills-in-a-settlement.html" class="block bg-slate-50 p-5 rounded-xl border border-slate-200 hover:border-blue-300 hover:shadow-sm transition">
+                    <h3 class="text-base font-bold text-slate-900 mb-2">How Medical Bills Affect Your Settlement (and Who Gets Paid Back)</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Billed vs. paid amounts, liens and payback claims, and gross vs. net.</p>
+                    <span class="text-sm font-semibold text-blue-600 mt-3 inline-block">Read the guide &rarr;</span>
+                </a>
+                <a href="guides/economic-vs-non-economic-damages.html" class="block bg-slate-50 p-5 rounded-xl border border-slate-200 hover:border-blue-300 hover:shadow-sm transition">
+                    <h3 class="text-base font-bold text-slate-900 mb-2">Economic vs. Non-Economic Damages: What&#x27;s the Difference?</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">The bills you can prove versus the human cost of an injury — and documenting both.</p>
                     <span class="text-sm font-semibold text-blue-600 mt-3 inline-block">Read the guide &rarr;</span>
                 </a>
                 <a href="guides/after-a-car-accident.html" class="block bg-slate-50 p-5 rounded-xl border border-slate-200 hover:border-blue-300 hover:shadow-sm transition">
                     <h3 class="text-base font-bold text-slate-900 mb-2">What to Do After a Car Accident: A Step-by-Step Checklist</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">The six things to do in the minutes and days after a crash, in order, so your claim is not hurt by a mistake.</p>
+                    <p class="text-sm text-slate-600 leading-relaxed">The minutes, days and weeks after a crash, in order, so a mistake does not hurt your claim.</p>
                     <span class="text-sm font-semibold text-blue-600 mt-3 inline-block">Read the guide &rarr;</span>
                 </a>
                 <a href="guides/what-insurance-covers.html" class="block bg-slate-50 p-5 rounded-xl border border-slate-200 hover:border-blue-300 hover:shadow-sm transition">
                     <h3 class="text-base font-bold text-slate-900 mb-2">What Does Car Insurance Actually Cover After an Accident?</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">Liability, collision, uninsured motorist and PIP explained in plain terms — and what is usually not covered.</p>
+                    <p class="text-sm text-slate-600 leading-relaxed">Liability, collision, uninsured motorist and PIP in plain terms — plus policy limits.</p>
+                    <span class="text-sm font-semibold text-blue-600 mt-3 inline-block">Read the guide &rarr;</span>
+                </a>
+                <a href="guides/how-long-does-a-settlement-take.html" class="block bg-slate-50 p-5 rounded-xl border border-slate-200 hover:border-blue-300 hover:shadow-sm transition">
+                    <h3 class="text-base font-bold text-slate-900 mb-2">How Long Does a Personal Injury Settlement Take?</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Realistic timelines by case type, and what makes a claim faster or slower.</p>
                     <span class="text-sm font-semibold text-blue-600 mt-3 inline-block">Read the guide &rarr;</span>
                 </a>
                 <a href="guides/deadlines-by-state.html" class="block bg-slate-50 p-5 rounded-xl border border-slate-200 hover:border-blue-300 hover:shadow-sm transition">
-                    <h3 class="text-base font-bold text-slate-900 mb-2">How Long Do You Have to File a Personal Injury Claim? Deadlines by State</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">Most states give you 2 or 3 years, but some give only 1 — and claims against the government can be far shorter.</p>
+                    <h3 class="text-base font-bold text-slate-900 mb-2">How Long Do You Have to File a Personal Injury Claim?</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Filing deadlines vary by state — why waiting is risky even before the deadline.</p>
                     <span class="text-sm font-semibold text-blue-600 mt-3 inline-block">Read the guide &rarr;</span>
                 </a>
-                <a href="guides/economic-vs-non-economic-damages.html" class="block bg-slate-50 p-5 rounded-xl border border-slate-200 hover:border-blue-300 hover:shadow-sm transition">
-                    <h3 class="text-base font-bold text-slate-900 mb-2">Economic vs. Non-Economic Damages: What's the Difference?</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">The bills you can prove versus the human cost of an injury — and how to document both.</p>
+                <a href="guides/diminished-value-after-an-accident.html" class="block bg-slate-50 p-5 rounded-xl border border-slate-200 hover:border-blue-300 hover:shadow-sm transition">
+                    <h3 class="text-base font-bold text-slate-900 mb-2">Diminished Value After an Accident: Claiming Your Car&#x27;s Lost Resale Value</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">A repaired car can still be worth less. How that loss is estimated and claimed.</p>
                     <span class="text-sm font-semibold text-blue-600 mt-3 inline-block">Read the guide &rarr;</span>
                 </a>
-                <div class="bg-blue-50 p-5 rounded-xl border border-blue-200">
-                    <h3 class="text-base font-bold text-slate-900 mb-2">Not sure where to start?</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">Start with how claims are calculated, then check the checklist for after a car accident. If you have numbers already, run them through the calculator first.</p>
-                </div>
             </div>
         </section>
 
@@ -203,6 +260,24 @@
                         Straightforward claims with clear liability and minor injuries often settle in 3 to 6 months. Complex cases involving surgery, disputed fault, or litigation can take 12 to 24 months or longer.
                     </p>
                 </details>
+                <details class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+                    <summary class="font-semibold text-slate-900 cursor-pointer">Should I accept the insurance company's first offer?</summary>
+                    <p class="mt-3 text-slate-600 text-sm leading-relaxed">
+                        First offers are usually opening positions, not final numbers, and they often arrive before treatment is finished. Compare the offer with a documented estimate of your full losses first — once you sign a release, you generally cannot reopen the claim if new medical problems appear.
+                    </p>
+                </details>
+                <details class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+                    <summary class="font-semibold text-slate-900 cursor-pointer">What if my medical bills are still growing?</summary>
+                    <p class="mt-3 text-slate-600 text-sm leading-relaxed">
+                        Wait until treatment is complete or your doctor can describe your future care before valuing the claim seriously. Settling early with incomplete bills is one of the most common and most expensive mistakes; you can re-run the calculator as the totals change.
+                    </p>
+                </details>
+                <details class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+                    <summary class="font-semibold text-slate-900 cursor-pointer">Do I need a lawyer to use this estimate?</summary>
+                    <p class="mt-3 text-slate-600 text-sm leading-relaxed">
+                        No — the calculator and guides are free and self-service. For serious injuries, disputed fault or a low policy limit, a licensed personal injury attorney in your state can evaluate things this page cannot. Most offer free consultations and work on contingency.
+                    </p>
+                </details>
             </div>
         </section>
 
@@ -219,6 +294,7 @@
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-sm text-slate-500">
             <div class="mb-4 sm:mb-0">&copy; 2026 ClaimValueCalc.com. All rights reserved.</div>
             <div class="flex space-x-6">
+                <a href="guides/index.html" class="hover:text-slate-900">Guides</a>
                 <a href="privacy.html" class="hover:text-slate-900">Privacy Policy</a>
                 <a href="about.html" class="hover:text-slate-900">About</a>
                 <a href="contact.html" class="hover:text-slate-900">Contact Us</a>
