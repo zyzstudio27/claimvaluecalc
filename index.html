@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Personal Injury Settlement Calculator for the U.S. Estimate your potential accident claim value based on medical bills, lost wages, and injury severity.">
+    <title>ClaimValueCalc | Personal Injury Settlement Calculator</title>
+    <link rel="canonical" href="https://claimvaluecalc.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ClaimValueCalc | Personal Injury Settlement Calculator">
+    <meta property="og:description" content="Free Personal Injury Settlement Calculator for the U.S. Estimate your potential accident claim value based on medical bills, lost wages, and injury severity.">
+    <meta property="og:url" content="https://claimvaluecalc.com/">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .legal-text { font-size: 0.78rem; line-height: 1.35rem; color: #64748b; }
+    </style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7541630033634297" crossorigin="anonymous"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center"><img src="logo.svg" alt="ClaimValueCalc" class="h-14 w-auto"></a>
+                </div>
+                <div class="hidden sm:flex sm:items-center sm:space-x-8">
+                    <a href="#calculator" class="text-slate-600 hover:text-blue-600 font-medium">Calculator</a>
+                    <a href="#how-it-works" class="text-slate-600 hover:text-blue-600 font-medium">How It Works</a>
+                    <a href="#faq" class="text-slate-600 hover:text-blue-600 font-medium">FAQ</a>
+                    <a href="#guides" class="text-slate-600 hover:text-blue-600 font-medium">Guides</a>
+                    <a href="about.html" class="text-slate-600 hover:text-blue-600 font-medium">About</a>
+                    <a href="contact.html" class="text-slate-600 hover:text-blue-600 font-medium">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8 text-center">
+        <h1 class="text-4xl font-extrabold text-slate-900 tracking-tight sm:text-5xl">
+            Personal Injury Settlement <span class="text-blue-600">Calculator</span>
+        </h1>
+        <p class="mt-4 text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto">
+            Estimate your potential accident claim value in seconds using standard U.S. economic and non-economic damage multipliers.
+        </p>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 flex-grow w-full">
+
+        <section id="calculator" class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 sm:p-10 mb-12">
+            <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center">
+                <span class="bg-blue-100 text-blue-600 w-8 h-8 rounded-full flex items-center justify-center mr-3 text-base font-bold">1</span>
+                Enter Your Claim Details
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="space-y-5">
+                    <div>
+                        <label for="medical-bills" class="block text-sm font-semibold text-slate-700">Total Medical Bills ($)</label>
+                        <input type="number" id="medical-bills" min="0" placeholder="e.g. 15000" class="mt-1 block w-full border border-slate-300 rounded-lg shadow-sm p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+                    </div>
+
+                    <div>
+                        <label for="lost-wages" class="block text-sm font-semibold text-slate-700">Lost Wages / Income ($)</label>
+                        <input type="number" id="lost-wages" min="0" placeholder="e.g. 3500" class="mt-1 block w-full border border-slate-300 rounded-lg shadow-sm p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+                    </div>
+
+                    <div>
+                        <label for="property-damage" class="block text-sm font-semibold text-slate-700">Property / Vehicle Damage ($)</label>
+                        <input type="number" id="property-damage" min="0" placeholder="e.g. 4000 (optional)" class="mt-1 block w-full border border-slate-300 rounded-lg shadow-sm p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+                    </div>
+
+                    <div>
+                        <label for="severity" class="block text-sm font-semibold text-slate-700">Injury Severity (Pain &amp; Suffering Multiplier)</label>
+                        <select id="severity" class="mt-1 block w-full border border-slate-300 rounded-lg shadow-sm p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none bg-white">
+                            <option value="1.5">Minor (Soft tissue, quick recovery) - 1.5x</option>
+                            <option value="2.5" selected>Moderate (Fractures, physical therapy) - 2.5x</option>
+                            <option value="4">Severe (Surgery, long-term impact) - 4.0x</option>
+                            <option value="5">Catastrophic (Permanent disability) - 5.0x</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="fault" class="block text-sm font-semibold text-slate-700">Your Estimated Percentage of Fault</label>
+                        <input type="range" id="fault" min="0" max="50" value="0" class="w-full mt-2 accent-blue-600" oninput="document.getElementById('faultValue').innerText = this.value + '%'">
+                        <div class="flex justify-between text-xs text-slate-500 mt-1">
+                            <span>0% (Not at fault)</span>
+                            <span class="font-semibold text-slate-700">Selected: <span id="faultValue">0%</span></span>
+                            <span>50%</span>
+                        </div>
+                    </div>
+
+                    <button onclick="calculateClaim()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-6 rounded-lg shadow-md transition duration-200 cursor-pointer">
+                        Calculate Estimated Settlement
+                    </button>
+                </div>
+
+                <div class="flex flex-col justify-between bg-slate-50 border border-slate-200 rounded-xl p-6">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-3">What This Estimate Includes</h3>
+                        <ul class="space-y-3 text-sm text-slate-600">
+                            <li class="flex items-start"><span class="text-blue-600 font-bold mr-2">&#10003;</span> <span><strong>Economic Damages:</strong> Verified medical bills, lost wages, and property damage.</span></li>
+                            <li class="flex items-start"><span class="text-blue-600 font-bold mr-2">&#10003;</span> <span><strong>Non-Economic Damages:</strong> Pain, suffering, and emotional distress estimated via the multiplier method.</span></li>
+                            <li class="flex items-start"><span class="text-blue-600 font-bold mr-2">&#10003;</span> <span><strong>Comparative Fault Adjustment:</strong> Reduces the payout proportionally if you share partial liability.</span></li>
+                        </ul>
+                    </div>
+
+                    <div id="results-area" class="mt-6 pt-6 border-t border-slate-200 hidden">
+                        <div class="bg-blue-50 rounded-xl p-5 border border-blue-200 text-center">
+                            <span class="text-xs font-bold text-blue-800 uppercase tracking-wider">Estimated Settlement Range</span>
+                            <div id="estimate-output" class="text-3xl sm:text-4xl font-extrabold text-blue-900 my-3">$0 - $0</div>
+                            <div id="breakdown-output" class="text-xs text-slate-600 space-y-1"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="how-it-works" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 mb-12 space-y-6">
+            <h2 class="text-2xl font-bold text-slate-900">How Personal Injury Settlements Are Calculated in the U.S.</h2>
+            <p class="text-slate-600 leading-relaxed">
+                Insurance adjusters and personal injury attorneys generally evaluate accident claims by separating losses into two categories: <strong>economic damages</strong> (hard costs with receipts) and <strong>non-economic damages</strong> (intangible losses such as physical pain and emotional distress).
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">1. Economic Damages</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        These include emergency room bills, surgery costs, physical therapy, prescription medication, future medical care, lost income from missed work, and repair or replacement of damaged property.
+                    </p>
+                </div>
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">2. Non-Economic Damages</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Because pain and suffering do not come with an invoice, insurers frequently multiply your medical expenses by a factor between 1.5 and 5 depending on injury severity, recovery time, and permanency.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="guides" class="mb-12">
+            <h2 class="text-2xl font-bold text-slate-900 mb-6 text-center">Guides</h2>
+            <p class="text-slate-600 leading-relaxed text-center max-w-2xl mx-auto mb-8">Short, plain-English guides on how injury claims work in the U.S. — written to go with the calculator above.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <a href="guides/how-claims-are-calculated.html" class="block bg-slate-50 p-5 rounded-xl border border-slate-200 hover:border-blue-300 hover:shadow-sm transition">
+                    <h3 class="text-base font-bold text-slate-900 mb-2">How Is a Personal Injury Claim Calculated in the U.S.?</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Learn how lawyers and insurers use the multiplier method, step by step, with a worked example.</p>
+                    <span class="text-sm font-semibold text-blue-600 mt-3 inline-block">Read the guide &rarr;</span>
+                </a>
+                <a href="guides/after-a-car-accident.html" class="block bg-slate-50 p-5 rounded-xl border border-slate-200 hover:border-blue-300 hover:shadow-sm transition">
+                    <h3 class="text-base font-bold text-slate-900 mb-2">What to Do After a Car Accident: A Step-by-Step Checklist</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">The six things to do in the minutes and days after a crash, in order, so your claim is not hurt by a mistake.</p>
+                    <span class="text-sm font-semibold text-blue-600 mt-3 inline-block">Read the guide &rarr;</span>
+                </a>
+                <a href="guides/what-insurance-covers.html" class="block bg-slate-50 p-5 rounded-xl border border-slate-200 hover:border-blue-300 hover:shadow-sm transition">
+                    <h3 class="text-base font-bold text-slate-900 mb-2">What Does Car Insurance Actually Cover After an Accident?</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Liability, collision, uninsured motorist and PIP explained in plain terms — and what is usually not covered.</p>
+                    <span class="text-sm font-semibold text-blue-600 mt-3 inline-block">Read the guide &rarr;</span>
+                </a>
+                <a href="guides/deadlines-by-state.html" class="block bg-slate-50 p-5 rounded-xl border border-slate-200 hover:border-blue-300 hover:shadow-sm transition">
+                    <h3 class="text-base font-bold text-slate-900 mb-2">How Long Do You Have to File a Personal Injury Claim? Deadlines by State</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Most states give you 2 or 3 years, but some give only 1 — and claims against the government can be far shorter.</p>
+                    <span class="text-sm font-semibold text-blue-600 mt-3 inline-block">Read the guide &rarr;</span>
+                </a>
+                <a href="guides/economic-vs-non-economic-damages.html" class="block bg-slate-50 p-5 rounded-xl border border-slate-200 hover:border-blue-300 hover:shadow-sm transition">
+                    <h3 class="text-base font-bold text-slate-900 mb-2">Economic vs. Non-Economic Damages: What's the Difference?</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">The bills you can prove versus the human cost of an injury — and how to document both.</p>
+                    <span class="text-sm font-semibold text-blue-600 mt-3 inline-block">Read the guide &rarr;</span>
+                </a>
+                <div class="bg-blue-50 p-5 rounded-xl border border-blue-200">
+                    <h3 class="text-base font-bold text-slate-900 mb-2">Not sure where to start?</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Start with how claims are calculated, then check the checklist for after a car accident. If you have numbers already, run them through the calculator first.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="mb-12">
+            <h2 class="text-2xl font-bold text-slate-900 mb-6 text-center">Frequently Asked Questions</h2>
+            <div class="space-y-4">
+                <details class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+                    <summary class="font-semibold text-slate-900 cursor-pointer">How accurate is this personal injury settlement calculator?</summary>
+                    <p class="mt-3 text-slate-600 text-sm leading-relaxed">
+                        This calculator provides an educational ballpark estimate. Actual payouts depend heavily on insurance policy limits, strength of evidence, state comparative negligence laws, and negotiation skill.
+                    </p>
+                </details>
+                <details class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+                    <summary class="font-semibold text-slate-900 cursor-pointer">What is comparative negligence (fault percentage)?</summary>
+                    <p class="mt-3 text-slate-600 text-sm leading-relaxed">
+                        In most U.S. states, if you are partially responsible for an accident, your compensation is reduced by your percentage of fault. For example, a $50,000 claim with 20% fault may be reduced to $40,000.
+                    </p>
+                </details>
+                <details class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+                    <summary class="font-semibold text-slate-900 cursor-pointer">Are personal injury settlements taxable in the United States?</summary>
+                    <p class="mt-3 text-slate-600 text-sm leading-relaxed">
+                        Under IRS Section 104(a)(2), compensation received for physical injuries or physical sickness is generally not taxable. However, punitive damages, interest, and certain lost-wage portions may be subject to tax.
+                    </p>
+                </details>
+                <details class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+                    <summary class="font-semibold text-slate-900 cursor-pointer">How long does it take to settle an accident claim?</summary>
+                    <p class="mt-3 text-slate-600 text-sm leading-relaxed">
+                        Straightforward claims with clear liability and minor injuries often settle in 3 to 6 months. Complex cases involving surgery, disputed fault, or litigation can take 12 to 24 months or longer.
+                    </p>
+                </details>
+            </div>
+        </section>
+
+        <section id="disclaimer" class="border border-slate-200 bg-slate-100 rounded-xl p-6">
+            <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">Mandatory Legal Disclaimer</h3>
+            <div class="legal-text space-y-2">
+                <p><strong>Not Legal Advice:</strong> ClaimValueCalc.com provides general educational estimates only and does not offer legal, medical, or financial advice. Using this website does not create an attorney-client relationship.</p>
+                <p><strong>No Guarantee of Results:</strong> Every claim is unique. Always consult a licensed personal injury attorney in your state before accepting an insurance settlement offer.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-8">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-sm text-slate-500">
+            <div class="mb-4 sm:mb-0">&copy; 2026 ClaimValueCalc.com. All rights reserved.</div>
+            <div class="flex space-x-6">
+                <a href="privacy.html" class="hover:text-slate-900">Privacy Policy</a>
+                <a href="about.html" class="hover:text-slate-900">About</a>
+                <a href="contact.html" class="hover:text-slate-900">Contact Us</a>
+                <a href="terms.html" class="hover:text-slate-900">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function calculateClaim() {
+            const medicalBills = parseFloat(document.getElementById('medical-bills').value) || 0;
+            const lostWages = parseFloat(document.getElementById('lost-wages').value) || 0;
+            const propertyDamage = parseFloat(document.getElementById('property-damage').value) || 0;
+            const multiplier = parseFloat(document.getElementById('severity').value);
+            const faultPercentage = parseFloat(document.getElementById('fault').value) / 100;
+
+            if (medicalBills <= 0 && lostWages <= 0 && propertyDamage <= 0) {
+                alert("Please enter at least one positive dollar amount to calculate an estimate.");
+                return;
+            }
+
+            const painAndSuffering = medicalBills * multiplier;
+            const grossTotal = medicalBills + lostWages + propertyDamage + painAndSuffering;
+            const adjustedTotal = Math.max(0, grossTotal * (1 - faultPercentage));
+
+            const lowerBound = Math.round(adjustedTotal * 0.85);
+            const upperBound = Math.round(adjustedTotal * 1.15);
+
+            document.getElementById('estimate-output').innerText = `$${lowerBound.toLocaleString()} - $${upperBound.toLocaleString()}`;
+            document.getElementById('breakdown-output').innerHTML = `
+                <p>Economic Damages: <strong>$${Math.round(medicalBills + lostWages + propertyDamage).toLocaleString()}</strong></p>
+                <p>Est. Pain &amp; Suffering (${multiplier}x): <strong>$${Math.round(painAndSuffering).toLocaleString()}</strong></p>
+            `;
+
+            const resultsArea = document.getElementById('results-area');
+            resultsArea.classList.remove('hidden');
+            resultsArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    </script>
+</body>
+</html>
+
