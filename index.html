@@ -38,7 +38,7 @@
         </div>
     </nav>
 
-    <header class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8 text-center">
+    <header class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-5 text-center">
         <h1 class="text-4xl font-extrabold text-slate-900 tracking-tight sm:text-5xl">
             Personal Injury Settlement <span class="text-blue-600">Calculator</span>
         </h1>
@@ -49,27 +49,33 @@
 
     <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 flex-grow w-full">
 
-        <section id="calculator" class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 sm:p-10 mb-12">
+        <section id="calculator" class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 sm:p-8 mb-12">
             <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center">
                 <span class="bg-blue-100 text-blue-600 w-8 h-8 rounded-full flex items-center justify-center mr-3 text-base font-bold">1</span>
                 Enter Your Claim Details
             </h2>
+            <p class="text-sm text-slate-600 mb-4">The estimate updates as you type — start with an example, then replace it with your own numbers.</p>
+            <div class="preset-row" role="group" aria-label="Example claims">
+                <button type="button" class="preset-btn" onclick="loadExample(6000,1200,2500,1.5,0)">Minor crash</button>
+                <button type="button" class="preset-btn" onclick="loadExample(15000,3500,4000,2.5,10)">Fractured wrist</button>
+                <button type="button" class="preset-btn" onclick="loadExample(65000,18000,9000,4,0)">Surgery case</button>
+            </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div class="space-y-5">
                     <div>
                         <label for="medical-bills" class="block text-sm font-semibold text-slate-700">Total Medical Bills ($)</label>
-                        <input type="number" id="medical-bills" min="0" placeholder="e.g. 15000" class="mt-1 block w-full border border-slate-300 rounded-lg shadow-sm p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+                        <input type="number" id="medical-bills" min="0" step="100" value="15000" inputmode="decimal" class="mt-1 block w-full border border-slate-300 rounded-lg shadow-sm p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
                     </div>
 
                     <div>
                         <label for="lost-wages" class="block text-sm font-semibold text-slate-700">Lost Wages / Income ($)</label>
-                        <input type="number" id="lost-wages" min="0" placeholder="e.g. 3500" class="mt-1 block w-full border border-slate-300 rounded-lg shadow-sm p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+                        <input type="number" id="lost-wages" min="0" step="100" value="3500" inputmode="decimal" class="mt-1 block w-full border border-slate-300 rounded-lg shadow-sm p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
                     </div>
 
                     <div>
                         <label for="property-damage" class="block text-sm font-semibold text-slate-700">Property / Vehicle Damage ($)</label>
-                        <input type="number" id="property-damage" min="0" placeholder="e.g. 4000 (optional)" class="mt-1 block w-full border border-slate-300 rounded-lg shadow-sm p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+                        <input type="number" id="property-damage" min="0" step="100" value="4000" inputmode="decimal" class="mt-1 block w-full border border-slate-300 rounded-lg shadow-sm p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
                     </div>
 
                     <div>
@@ -92,7 +98,7 @@
                         </div>
                     </div>
 
-                    <button onclick="calculateClaim()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-6 rounded-lg shadow-md transition duration-200 cursor-pointer">
+                    <button onclick="calculateClaim(true)" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-6 rounded-lg shadow-md transition duration-200 cursor-pointer">
                         Calculate Estimated Settlement
                     </button>
                 </div>
@@ -107,14 +113,27 @@
                         </ul>
                     </div>
 
-                    <div id="results-area" class="mt-6 pt-6 border-t border-slate-200 hidden">
+                    <div id="results-area" class="mt-6 pt-6 border-t border-slate-200" aria-live="polite">
                         <div class="bg-blue-50 rounded-xl p-5 border border-blue-200 text-center">
                             <span class="text-xs font-bold text-blue-800 uppercase tracking-wider">Estimated Settlement Range</span>
                             <div id="estimate-output" class="text-3xl sm:text-4xl font-extrabold text-blue-900 my-3">$0 - $0</div>
-                            <div id="breakdown-output" class="text-xs text-slate-600 space-y-1"></div>
+                            <div class="claim-bar" aria-hidden="true"><span id="bar-economic"></span><span id="bar-pain"></span></div>
+                            <div class="claim-legend"><span><i class="dot dot-economic"></i>Economic losses</span><span><i class="dot dot-pain"></i>Pain &amp; suffering</span></div>
+                            <div id="breakdown-output" class="text-sm text-slate-600 space-y-1"></div>
+                            <p class="text-xs text-slate-500 mt-3">Gross estimate, before attorney fees, liens or payback claims. Not legal advice.</p>
                         </div>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <section class="next-step" aria-label="Next steps">
+            <h2 class="text-xl font-bold text-slate-900 mb-2">Got a range? Check the two numbers that change it most</h2>
+            <p class="text-sm text-slate-600 mb-4">Most estimates move when the wage figure is proved properly, or when fees and liens come out of the gross amount.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <a href="calculators/lost-wages-calculator" class="next-card"><strong>Prove your lost wages</strong><span>Missed hours, overtime, tips and bonuses.</span><em>Calculate &rarr;</em></a>
+                <a href="calculators/net-settlement-calculator" class="next-card"><strong>See what you keep</strong><span>After attorney fees, costs, liens and payback claims.</span><em>Calculate &rarr;</em></a>
+                <a href="guides/pain-and-suffering-multiplier" class="next-card"><strong>Check your multiplier</strong><span>What moves a claim from 1.5x toward 5x.</span><em>Read the guide &rarr;</em></a>
             </div>
         </section>
 
@@ -317,35 +336,40 @@
     </footer>
 
     <script>
-        function calculateClaim() {
-            const medicalBills = parseFloat(document.getElementById('medical-bills').value) || 0;
-            const lostWages = parseFloat(document.getElementById('lost-wages').value) || 0;
-            const propertyDamage = parseFloat(document.getElementById('property-damage').value) || 0;
+        const money = n => '$' + Math.round(n).toLocaleString('en-US');
+        function calculateClaim(scroll) {
+            const medicalBills = Math.max(0, parseFloat(document.getElementById('medical-bills').value) || 0);
+            const lostWages = Math.max(0, parseFloat(document.getElementById('lost-wages').value) || 0);
+            const propertyDamage = Math.max(0, parseFloat(document.getElementById('property-damage').value) || 0);
             const multiplier = parseFloat(document.getElementById('severity').value);
-            const faultPercentage = parseFloat(document.getElementById('fault').value) / 100;
-
-            if (medicalBills <= 0 && lostWages <= 0 && propertyDamage <= 0) {
-                alert("Please enter at least one positive dollar amount to calculate an estimate.");
-                return;
-            }
-
-            const painAndSuffering = medicalBills * multiplier;
-            const grossTotal = medicalBills + lostWages + propertyDamage + painAndSuffering;
-            const adjustedTotal = Math.max(0, grossTotal * (1 - faultPercentage));
-
-            const lowerBound = Math.round(adjustedTotal * 0.85);
-            const upperBound = Math.round(adjustedTotal * 1.15);
-
-            document.getElementById('estimate-output').innerText = `$${lowerBound.toLocaleString()} - $${upperBound.toLocaleString()}`;
-            document.getElementById('breakdown-output').innerHTML = `
-                <p>Economic Damages: <strong>$${Math.round(medicalBills + lostWages + propertyDamage).toLocaleString()}</strong></p>
-                <p>Est. Pain &amp; Suffering (${multiplier}x): <strong>$${Math.round(painAndSuffering).toLocaleString()}</strong></p>
-            `;
-
-            const resultsArea = document.getElementById('results-area');
-            resultsArea.classList.remove('hidden');
-            resultsArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            const fault = parseFloat(document.getElementById('fault').value) / 100;
+            document.getElementById('faultValue').innerText = Math.round(fault * 100) + '%';
+            const pain = medicalBills * multiplier;
+            const economic = medicalBills + lostWages + propertyDamage;
+            const adjusted = Math.max(0, (economic + pain) * (1 - fault));
+            document.getElementById('estimate-output').innerText = adjusted ? money(adjusted * .85) + ' - ' + money(adjusted * 1.15) : '$0';
+            document.getElementById('breakdown-output').innerHTML =
+                '<p>Economic losses: <strong>' + money(economic) + '</strong></p>' +
+                '<p>Pain &amp; suffering (' + multiplier + 'x medical bills): <strong>' + money(pain) + '</strong></p>' +
+                (fault ? '<p>After ' + Math.round(fault * 100) + '% fault: <strong>' + money(adjusted) + '</strong> midpoint</p>' : '<p>Midpoint before the range: <strong>' + money(adjusted) + '</strong></p>');
+            const total = economic + pain;
+            document.getElementById('bar-economic').style.width = total ? (economic / total * 100) + '%' : '0%';
+            document.getElementById('bar-pain').style.width = total ? (pain / total * 100) + '%' : '0%';
+            if (scroll) document.getElementById('results-area').scrollIntoView({behavior:'smooth', block:'nearest'});
         }
+        function loadExample(medical, wages, property, multiplier, fault) {
+            document.getElementById('medical-bills').value = medical;
+            document.getElementById('lost-wages').value = wages;
+            document.getElementById('property-damage').value = property;
+            document.getElementById('severity').value = String(multiplier);
+            document.getElementById('fault').value = fault;
+            calculateClaim(false);
+        }
+        ['medical-bills','lost-wages','property-damage','severity','fault'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => calculateClaim(false));
+            document.getElementById(id).addEventListener('change', () => calculateClaim(false));
+        });
+        calculateClaim(false);
     </script>
 </body>
 </html>

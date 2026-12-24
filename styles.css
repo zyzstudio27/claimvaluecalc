@@ -90,3 +90,20 @@ table{border-collapse:collapse}
 @media(min-width:1024px){
 .lg\:px-8{padding-left:2rem;padding-right:2rem}
 }
+
+/* Retention: live estimate, examples and next steps */
+.preset-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
+.preset-btn{border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;font-weight:600;font-size:.875rem;padding:.5rem .8rem;border-radius:999px;cursor:pointer}
+.preset-btn:hover{background:#dbeafe}
+.claim-bar{display:flex;height:14px;border-radius:999px;overflow:hidden;background:#e2e8f0;margin:.75rem 0 .5rem}
+.claim-bar span{display:block;height:100%;transition:width .25s ease}
+#bar-economic{background:#2563eb}#bar-pain{background:#f59e0b}
+.claim-legend{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;font-size:.75rem;color:#475569;margin-bottom:.75rem}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:.35rem}
+.dot-economic{background:#2563eb}.dot-pain{background:#f59e0b}
+.next-step{background:#fff;border:1px solid #e2e8f0;border-radius:1rem;padding:1.5rem;margin-bottom:3rem}
+.next-card{display:block;background:#f8fafc;border:1px solid #e2e8f0;border-radius:.75rem;padding:1rem;text-decoration:none}
+.next-card:hover{border-color:#93c5fd;box-shadow:0 1px 3px rgba(15,23,42,.08)}
+.next-card strong{display:block;color:#0f172a;margin-bottom:.35rem}
+.next-card span{display:block;color:#475569;font-size:.875rem;line-height:1.45}
+.next-card em{display:block;color:#2563eb;font-style:normal;font-weight:600;font-size:.875rem;margin-top:.65rem}
