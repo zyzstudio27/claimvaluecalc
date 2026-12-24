@@ -1,11 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://claimvaluecalc.com/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://claimvaluecalc.com/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://claimvaluecalc.com/calculators/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://claimvaluecalc.com/calculators/lost-wages-calculator</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://claimvaluecalc.com/calculators/net-settlement-calculator</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://claimvaluecalc.com/calculators/diminished-value-calculator</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://claimvaluecalc.com/methodology</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://claimvaluecalc.com/about</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://claimvaluecalc.com/contact</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://claimvaluecalc.com/privacy</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://claimvaluecalc.com/terms</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://claimvaluecalc.com/guides/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://claimvaluecalc.com/disclaimer</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://claimvaluecalc.com/guides/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://claimvaluecalc.com/guides/how-claims-are-calculated</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://claimvaluecalc.com/guides/pain-and-suffering-multiplier</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://claimvaluecalc.com/guides/comparative-fault</loc><lastmod>2026-12-18</lastmod></url>
@@ -16,5 +22,7 @@
   <url><loc>https://claimvaluecalc.com/guides/how-long-does-a-settlement-take</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://claimvaluecalc.com/guides/deadlines-by-state</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://claimvaluecalc.com/guides/diminished-value-after-an-accident</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://claimvaluecalc.com/disclaimer</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://claimvaluecalc.com/guides/documenting-lost-wages</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://claimvaluecalc.com/guides/reading-a-settlement-statement</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://claimvaluecalc.com/guides/diminished-value-evidence-checklist</loc><lastmod>2026-12-24</lastmod></url>
 </urlset>

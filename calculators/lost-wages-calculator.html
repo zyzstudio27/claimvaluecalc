@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lost Wages Calculator After an Accident | ClaimValueCalc</title>
+<meta name="description" content="Calculate lost wages after an accident from missed regular hours, overtime, tips and bonuses, minus income already replaced. Free, with a worked example and document checklist.">
+<link rel="canonical" href="https://claimvaluecalc.com/calculators/lost-wages-calculator">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg"><link rel="stylesheet" href="../styles.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7541630033634297" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Lost Wages Calculator","url":"https://claimvaluecalc.com/calculators/lost-wages-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script></head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+<nav class="bg-white border-b border-slate-200 sticky top-0 z-50"><div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex justify-between h-20"><div class="flex items-center"><a href="../"><img src="../logo.svg" alt="ClaimValueCalc" class="h-14 w-auto"></a></div><div class="hidden sm:flex sm:items-center sm:space-x-8"><a href="../#calculator" class="text-slate-600 hover:text-blue-600 font-medium">Settlement Calculator</a><a href="./" class="text-slate-600 hover:text-blue-600 font-medium">All Calculators</a><a href="../guides/" class="text-slate-600 hover:text-blue-600 font-medium">Guides</a><a href="../methodology" class="text-slate-600 hover:text-blue-600 font-medium">Methodology</a><a href="../about" class="text-slate-600 hover:text-blue-600 font-medium">About</a></div></div></div></nav>
+<main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex-grow w-full">
+<p class="text-sm"><a href="./" class="text-blue-600 font-semibold">&larr; All calculators</a></p>
+<h1 class="text-4xl font-extrabold text-slate-900 mt-4 mb-4">Lost Wages Calculator</h1>
+<p class="text-lg text-slate-600 leading-relaxed max-w-3xl mb-8">Work out the income an injury actually took from you: missed regular hours, missed overtime at time-and-a-half, and lost tips or bonuses, less any income that was already replaced. Use the result as the lost-wages figure in our <a class="text-blue-600 underline" href="../#calculator">settlement calculator</a>.</p>
+<section class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 sm:p-10 mb-12">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8"><div class="space-y-5">
+<div><label class="block text-sm font-semibold text-slate-700" for="rate">Hourly pay rate ($)</label><input id="rate" type="number" min="0" step="0.01" placeholder="e.g. 24" class="mt-1 block w-full border border-slate-300 rounded-lg p-3"></div>
+<div><label class="block text-sm font-semibold text-slate-700" for="hours">Regular hours missed (total)</label><input id="hours" type="number" min="0" step="0.5" placeholder="e.g. 120" class="mt-1 block w-full border border-slate-300 rounded-lg p-3"><p class="text-xs text-slate-500 mt-1">Example: 3 weeks at 40 hours = 120 hours. Include hours covered by sick leave or PTO — used-up leave is still a loss, note it separately for the adjuster.</p></div>
+<div><label class="block text-sm font-semibold text-slate-700" for="ot">Overtime hours missed (total)</label><input id="ot" type="number" min="0" step="0.5" placeholder="e.g. 18" class="mt-1 block w-full border border-slate-300 rounded-lg p-3"><p class="text-xs text-slate-500 mt-1">Only overtime you would normally have worked, priced at 1.5× your rate.</p></div>
+<div><label class="block text-sm font-semibold text-slate-700" for="tips">Lost tips, commissions or bonuses ($)</label><input id="tips" type="number" min="0" placeholder="e.g. 600" class="mt-1 block w-full border border-slate-300 rounded-lg p-3"></div>
+<div><label class="block text-sm font-semibold text-slate-700" for="replaced">Income already replaced ($)</label><input id="replaced" type="number" min="0" placeholder="e.g. 900" class="mt-1 block w-full border border-slate-300 rounded-lg p-3"><p class="text-xs text-slate-500 mt-1">Disability payments, wage-replacement benefits or employer pay that was not charged to your leave. Some benefits must be paid back from a settlement — keep the paperwork.</p></div>
+<button onclick="calc()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-6 rounded-lg">Calculate Lost Wages</button>
+</div><div class="bg-slate-50 border border-slate-200 rounded-xl p-6">
+<h2 class="text-lg font-bold text-slate-900 mb-3">How the math works</h2>
+<ul class="space-y-3 text-sm text-slate-600">
+<li><strong>Regular pay:</strong> hourly rate × regular hours missed.</li>
+<li><strong>Overtime:</strong> hourly rate × 1.5 × overtime hours missed.</li>
+<li><strong>Variable pay:</strong> documented tips, commissions or bonuses you lost.</li>
+<li><strong>Less replacement:</strong> subtract income already paid to you for the same period, so the same dollar is not counted twice.</li></ul>
+<div id="out" class="hidden mt-6 pt-6 border-t border-slate-200"><div class="bg-blue-50 rounded-xl p-5 border border-blue-200 text-center"><span class="text-xs font-bold text-blue-800 uppercase tracking-wider">Unreimbursed lost wages</span><div id="total" class="text-3xl font-extrabold text-blue-900 my-3">$0</div><div id="detail" class="text-xs text-slate-600 space-y-1"></div></div></div>
+</div></div></section>
+<section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 mb-12 space-y-5">
+<h2 class="text-2xl font-bold text-slate-900">Worked example</h2>
+<p class="text-slate-600 leading-relaxed">A warehouse worker earning $24/hour misses three 40-hour weeks (120 regular hours), 18 overtime hours she normally works, and a $600 attendance bonus. A short-term disability policy replaced $900.</p>
+<div class="overflow-x-auto"><table class="w-full text-sm border border-slate-200"><tbody>
+<tr><td class="p-3 border-b border-slate-100">Regular pay</td><td class="p-3 border-b border-slate-100">120 × $24</td><td class="p-3 border-b border-slate-100">$2,880</td></tr>
+<tr><td class="p-3 border-b border-slate-100">Overtime</td><td class="p-3 border-b border-slate-100">18 × $36</td><td class="p-3 border-b border-slate-100">$648</td></tr>
+<tr><td class="p-3 border-b border-slate-100">Lost bonus</td><td class="p-3 border-b border-slate-100"></td><td class="p-3 border-b border-slate-100">$600</td></tr>
+<tr><td class="p-3 border-b border-slate-100">Already replaced</td><td class="p-3 border-b border-slate-100"></td><td class="p-3 border-b border-slate-100">−$900</td></tr>
+<tr><td class="p-3"><strong>Unreimbursed lost wages</strong></td><td class="p-3"></td><td class="p-3"><strong>$3,228</strong></td></tr></tbody></table></div>
+<h2 class="text-2xl font-bold text-slate-900 pt-2">Proving it: documents adjusters ask for</h2>
+<ul class="list-disc pl-6 space-y-2 text-slate-600 leading-relaxed">
+<li>Pay stubs from before and after the injury showing rate, hours and overtime pattern.</li>
+<li>An employer letter confirming your job, rate, scheduled hours, dates missed and whether leave was charged.</li>
+<li>A doctor's work-status note covering each period you claim.</li>
+<li>For tips or commissions: prior months' records showing your normal average, not your best month.</li>
+<li>Self-employed: tax returns, invoices, cancelled bookings and bank records. Read our <a class="text-blue-600 underline" href="../guides/documenting-lost-wages">guide to documenting lost wages</a>.</li></ul>
+<h2 class="text-2xl font-bold text-slate-900 pt-2">Limits of this calculator</h2>
+<p class="text-slate-600 leading-relaxed">It covers past lost income only. Future lost earning capacity — when an injury permanently reduces what you can earn — is a different, larger claim that usually needs medical and vocational evidence. It also uses gross pay; whether a settlement replaces gross or net income depends on the claim and state. Wage records matter: the U.S. Department of Labor explains the payroll records employers must keep, which is exactly the paper trail that supports a wage claim (<a class="text-blue-600 underline" href="https://www.dol.gov/node/21816" rel="noopener">DOL recordkeeping guidance</a>). See our <a class="text-blue-600 underline" href="../methodology">methodology and sources</a>.</p>
+</section>
+<section class="border border-slate-200 bg-slate-100 rounded-xl p-6"><h2 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-2">Educational information, not legal advice</h2><p class="text-sm text-slate-600 leading-relaxed">General educational estimate only. It does not create an attorney-client relationship. Rules vary by state; consider a licensed attorney in your state before accepting an offer.</p></section>
+</main>
+<footer class="bg-white border-t border-slate-200 py-8"><div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-sm text-slate-500"><div class="mb-4 sm:mb-0">&copy; 2026 ClaimValueCalc.com</div><div class="flex flex-wrap gap-x-6 gap-y-2"><a href="./">Calculators</a><a href="../guides/">Guides</a><a href="../methodology">Methodology</a><a href="../privacy">Privacy</a><a href="../about">About</a><a href="../contact">Contact</a><a href="../terms">Terms</a><a href="../disclaimer">Disclaimer</a></div></div></footer>
+<script>function v(id){return Math.max(0,parseFloat(document.getElementById(id).value)||0)}function m(n){return '$'+Math.round(n).toLocaleString()}
+function calc(){var r=v('rate'),reg=r*v('hours'),ot=r*1.5*v('ot'),tips=v('tips'),rep=v('replaced');if(reg+ot+tips<=0){alert('Enter your pay rate and missed hours, or a lost bonus amount.');return}var gross=reg+ot+tips,net=Math.max(0,gross-rep);
+document.getElementById('total').textContent=m(net);
+document.getElementById('detail').innerHTML='<p>Regular pay: <strong>'+m(reg)+'</strong></p><p>Overtime at 1.5x: <strong>'+m(ot)+'</strong></p><p>Tips / commissions / bonuses: <strong>'+m(tips)+'</strong></p><p>Gross lost income: <strong>'+m(gross)+'</strong></p><p>Already replaced: <strong>-'+m(rep)+'</strong></p>';
+var o=document.getElementById('out');o.classList.remove('hidden');o.scrollIntoView({behavior:'smooth',block:'nearest'});}</script>
+</body></html>

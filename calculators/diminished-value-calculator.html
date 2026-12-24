@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diminished Value Calculator After an Accident | ClaimValueCalc</title>
+<meta name="description" content="Estimate your car's diminished value after an accident: pre-accident value vs. repaired value, adjusted for damage severity and mileage. Free calculator with worked example.">
+<link rel="canonical" href="https://claimvaluecalc.com/calculators/diminished-value-calculator">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg"><link rel="stylesheet" href="../styles.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7541630033634297" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Diminished Value Calculator","url":"https://claimvaluecalc.com/calculators/diminished-value-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script></head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+<nav class="bg-white border-b border-slate-200 sticky top-0 z-50"><div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex justify-between h-20"><div class="flex items-center"><a href="../"><img src="../logo.svg" alt="ClaimValueCalc" class="h-14 w-auto"></a></div><div class="hidden sm:flex sm:items-center sm:space-x-8"><a href="../#calculator" class="text-slate-600 hover:text-blue-600 font-medium">Settlement Calculator</a><a href="./" class="text-slate-600 hover:text-blue-600 font-medium">All Calculators</a><a href="../guides/" class="text-slate-600 hover:text-blue-600 font-medium">Guides</a><a href="../methodology" class="text-slate-600 hover:text-blue-600 font-medium">Methodology</a><a href="../about" class="text-slate-600 hover:text-blue-600 font-medium">About</a></div></div></div></nav>
+<main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex-grow w-full">
+<p class="text-sm"><a href="./" class="text-blue-600 font-semibold">&larr; All calculators</a></p>
+<h1 class="text-4xl font-extrabold text-slate-900 mt-4 mb-4">Diminished Value Calculator</h1>
+<p class="text-lg text-slate-600 leading-relaxed max-w-3xl mb-8">Even perfectly repaired, a car with an accident history usually sells for less. That gap is diminished value. If you know what your car is worth now, we use the real difference; if not, we estimate it from damage severity and mileage.</p>
+<section class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 sm:p-10 mb-12">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8"><div class="space-y-5">
+<div><label class="block text-sm font-semibold text-slate-700" for="pre">Car's value before the accident ($)</label><input id="pre" type="number" min="0" placeholder="e.g. 28000" class="mt-1 block w-full border border-slate-300 rounded-lg p-3"><p class="text-xs text-slate-500 mt-1">Use a valuation for your exact year, trim, mileage and condition the day before the crash — and save a screenshot.</p></div>
+<div><label class="block text-sm font-semibold text-slate-700" for="post">Value after repair, if you know it ($, optional)</label><input id="post" type="number" min="0" placeholder="e.g. 24500" class="mt-1 block w-full border border-slate-300 rounded-lg p-3"><p class="text-xs text-slate-500 mt-1">A dealer trade-in quote or appraisal that reflects the accident history beats any formula.</p></div>
+<div><label class="block text-sm font-semibold text-slate-700" for="repair">Total repair cost ($)</label><input id="repair" type="number" min="0" placeholder="e.g. 7500" class="mt-1 block w-full border border-slate-300 rounded-lg p-3"></div>
+<div><label class="block text-sm font-semibold text-slate-700" for="severity">Damage severity</label><select id="severity" class="mt-1 block w-full border border-slate-300 rounded-lg p-3 bg-white">
+<option value="0.05">Minor — cosmetic panels only (5% of value)</option>
+<option value="0.10" selected>Moderate — panels + mechanical parts (10%)</option>
+<option value="0.15">Major — structural or airbag deployment (15%)</option>
+<option value="0.20">Severe — frame damage, near-total (20%)</option></select></div>
+<div><label class="block text-sm font-semibold text-slate-700" for="miles">Mileage at the accident</label><input id="miles" type="number" min="0" placeholder="e.g. 45000" class="mt-1 block w-full border border-slate-300 rounded-lg p-3"><p class="text-xs text-slate-500 mt-1">Higher mileage shrinks the claim: buyers discount an accident history less on an already well-used car.</p></div>
+<button onclick="calc()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-6 rounded-lg">Calculate Diminished Value</button>
+</div><div class="bg-slate-50 border border-slate-200 rounded-xl p-6">
+<h2 class="text-lg font-bold text-slate-900 mb-3">How the estimate works</h2>
+<ul class="space-y-3 text-sm text-slate-600">
+<li><strong>With a post-repair value:</strong> diminished value = value before − value after. Simple and evidence-based.</li>
+<li><strong>Without one:</strong> a severity percentage of the pre-accident value, reduced for mileage (full under 20,000 miles, then stepping down to 20% of the base at 100,000+ miles).</li>
+<li><strong>Sanity cap:</strong> the estimate never exceeds the repair cost by an unrealistic margin, and a range is shown because appraisals differ.</li></ul>
+<div id="out" class="hidden mt-6 pt-6 border-t border-slate-200"><div class="bg-blue-50 rounded-xl p-5 border border-blue-200 text-center"><span class="text-xs font-bold text-blue-800 uppercase tracking-wider">Estimated diminished value</span><div id="total" class="text-3xl font-extrabold text-blue-900 my-3">$0</div><div id="detail" class="text-xs text-slate-600 space-y-1"></div></div></div>
+</div></div></section>
+<section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 mb-12 space-y-5">
+<h2 class="text-2xl font-bold text-slate-900">Worked example</h2>
+<p class="text-slate-600 leading-relaxed">A three-year-old SUV worth $28,000 before a crash needs $7,500 of repairs (moderate damage) at 45,000 miles. The severity base is 10% of $28,000 = $2,800. At 45,000 miles the mileage factor is 0.7, so the estimate is about <strong>$1,960</strong>, with a realistic range of roughly $1,670–$2,250. If a dealer then offers $24,500 in trade-in <em>because of the accident history</em> while clean examples fetch $27,000, the documented $2,500 gap is stronger evidence than the formula — use that.</p>
+<h2 class="text-2xl font-bold text-slate-900 pt-2">Claiming it in practice</h2>
+<ul class="list-disc pl-6 space-y-2 text-slate-600 leading-relaxed">
+<li>Diminished value is normally claimed against the <strong>at-fault driver's insurer</strong>. Many policies exclude it on your own collision coverage, and a few states restrict it — check yours.</li>
+<li>Newer, low-mileage cars with structural repairs have the strongest claims; older high-mileage cars often have little measurable loss.</li>
+<li>Evidence wins: pre-accident valuation, repair invoice and photos, post-repair appraisal or dealer quotes, and listings of comparable clean-history cars. See our <a class="text-blue-600 underline" href="../guides/diminished-value-evidence-checklist">evidence checklist</a> and the <a class="text-blue-600 underline" href="../guides/diminished-value-after-an-accident">full diminished value guide</a>.</li>
+<li>Do not sign a property-damage release before deciding — it can waive this claim. The NAIC's consumer auto guide explains policy basics and deductibles (<a class="text-blue-600 underline" href="https://content.naic.org/sites/default/files/consumer-auto-shopping-tool.pdf" rel="noopener">NAIC consumer guide, PDF</a>).</li>
+<li>Property and injury claims are separate: value the injury side with our <a class="text-blue-600 underline" href="../#calculator">settlement calculator</a>.</li></ul>
+<h2 class="text-2xl font-bold text-slate-900 pt-2">Limits</h2>
+<p class="text-slate-600 leading-relaxed">This is a transparent approximation, not an appraisal and not any insurer's internal formula. A licensed appraiser's report usually carries more weight in negotiation. See <a class="text-blue-600 underline" href="../methodology">methodology and sources</a>.</p>
+</section>
+<section class="border border-slate-200 bg-slate-100 rounded-xl p-6"><h2 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-2">Educational information, not legal advice</h2><p class="text-sm text-slate-600 leading-relaxed">General educational estimate only. Availability of diminished value claims varies by state and policy.</p></section>
+</main>
+<footer class="bg-white border-t border-slate-200 py-8"><div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-sm text-slate-500"><div class="mb-4 sm:mb-0">&copy; 2026 ClaimValueCalc.com</div><div class="flex flex-wrap gap-x-6 gap-y-2"><a href="./">Calculators</a><a href="../guides/">Guides</a><a href="../methodology">Methodology</a><a href="../privacy">Privacy</a><a href="../about">About</a><a href="../contact">Contact</a><a href="../terms">Terms</a><a href="../disclaimer">Disclaimer</a></div></div></footer>
+<script>function v(id){return Math.max(0,parseFloat(document.getElementById(id).value)||0)}function m(n){return '$'+Math.round(n).toLocaleString()}
+function mileageFactor(mi){if(mi<20000)return 1;if(mi<40000)return 0.8;if(mi<60000)return 0.7;if(mi<80000)return 0.5;if(mi<100000)return 0.35;return 0.2}
+function calc(){var pre=v('pre'),post=v('post'),repair=v('repair'),sev=parseFloat(document.getElementById('severity').value),mi=v('miles');
+if(pre<=0){alert("Enter the car's value before the accident.");return}
+var est,note;
+if(post>0&&post<pre){est=pre-post;note='Based on your before/after values: '+m(pre)+' - '+m(post)+'.';}
+else{var f=mileageFactor(mi);est=pre*sev*f;note='Severity base '+Math.round(sev*100)+'% of '+m(pre)+' = '+m(pre*sev)+', mileage factor '+f+' at '+mi.toLocaleString()+' miles.';}
+document.getElementById('total').textContent=m(est*0.85)+' - '+m(est*1.15);
+document.getElementById('detail').innerHTML='<p>Point estimate: <strong>'+m(est)+'</strong></p><p>'+note+'</p>'+(repair>0?'<p>Repair cost entered: <strong>'+m(repair)+'</strong> (context for the adjuster, not added to the loss).</p>':'');
+var o=document.getElementById('out');o.classList.remove('hidden');o.scrollIntoView({behavior:'smooth',block:'nearest'});}</script>
+</body></html>

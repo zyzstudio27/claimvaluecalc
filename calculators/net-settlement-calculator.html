@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Net Settlement Payout Calculator: What You Actually Keep | ClaimValueCalc</title>
+<meta name="description" content="See what you actually keep from a settlement after attorney fees, case costs, medical liens and payback claims. Free net payout calculator with a worked example.">
+<link rel="canonical" href="https://claimvaluecalc.com/calculators/net-settlement-calculator">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg"><link rel="stylesheet" href="../styles.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7541630033634297" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Net Settlement Payout Calculator","url":"https://claimvaluecalc.com/calculators/net-settlement-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script></head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+<nav class="bg-white border-b border-slate-200 sticky top-0 z-50"><div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex justify-between h-20"><div class="flex items-center"><a href="../"><img src="../logo.svg" alt="ClaimValueCalc" class="h-14 w-auto"></a></div><div class="hidden sm:flex sm:items-center sm:space-x-8"><a href="../#calculator" class="text-slate-600 hover:text-blue-600 font-medium">Settlement Calculator</a><a href="./" class="text-slate-600 hover:text-blue-600 font-medium">All Calculators</a><a href="../guides/" class="text-slate-600 hover:text-blue-600 font-medium">Guides</a><a href="../methodology" class="text-slate-600 hover:text-blue-600 font-medium">Methodology</a><a href="../about" class="text-slate-600 hover:text-blue-600 font-medium">About</a></div></div></div></nav>
+<main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex-grow w-full">
+<p class="text-sm"><a href="./" class="text-blue-600 font-semibold">&larr; All calculators</a></p>
+<h1 class="text-4xl font-extrabold text-slate-900 mt-4 mb-4">Net Settlement Payout Calculator</h1>
+<p class="text-lg text-slate-600 leading-relaxed max-w-3xl mb-8">A settlement headline is a gross number. What reaches your bank account is what remains after attorney fees, case costs, medical liens and insurer payback claims. Enter the offer you are considering and see the real payout before you sign.</p>
+<section class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 sm:p-10 mb-12">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8"><div class="space-y-5">
+<div><label class="block text-sm font-semibold text-slate-700" for="gross">Gross settlement offer ($)</label><input id="gross" type="number" min="0" placeholder="e.g. 60000" class="mt-1 block w-full border border-slate-300 rounded-lg p-3"></div>
+<div><label class="block text-sm font-semibold text-slate-700" for="fee">Attorney contingency fee (%)</label><input id="fee" type="number" min="0" max="100" step="0.5" value="33.3" class="mt-1 block w-full border border-slate-300 rounded-lg p-3"><p class="text-xs text-slate-500 mt-1">Use the percentage in your signed fee agreement. Leave at 0 if you have no lawyer.</p></div>
+<div><label class="block text-sm font-semibold text-slate-700" for="costs">Case costs ($)</label><input id="costs" type="number" min="0" placeholder="e.g. 1200" class="mt-1 block w-full border border-slate-300 rounded-lg p-3"><p class="text-xs text-slate-500 mt-1">Records, filing fees, expert reports and similar expenses advanced on your case.</p></div>
+<div><label class="block text-sm font-semibold text-slate-700" for="liens">Medical liens / unpaid medical bills ($)</label><input id="liens" type="number" min="0" placeholder="e.g. 8500" class="mt-1 block w-full border border-slate-300 rounded-lg p-3"></div>
+<div><label class="block text-sm font-semibold text-slate-700" for="payback">Health insurer / benefit payback claims ($)</label><input id="payback" type="number" min="0" placeholder="e.g. 4200" class="mt-1 block w-full border border-slate-300 rounded-lg p-3"></div>
+<div><label class="block text-sm font-semibold text-slate-700" for="other">Other deductions ($)</label><input id="other" type="number" min="0" placeholder="e.g. 0" class="mt-1 block w-full border border-slate-300 rounded-lg p-3"></div>
+<button onclick="calc()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-6 rounded-lg">Calculate My Net Payout</button>
+</div><div class="bg-slate-50 border border-slate-200 rounded-xl p-6">
+<h2 class="text-lg font-bold text-slate-900 mb-3">What usually comes out</h2>
+<ul class="space-y-3 text-sm text-slate-600">
+<li><strong>Attorney fee:</strong> the agreed contingency percentage of the gross amount (check whether your agreement takes it before or after costs).</li>
+<li><strong>Case costs:</strong> money spent building the claim, usually repaid from the settlement.</li>
+<li><strong>Medical liens:</strong> providers who treated you on a lien expect payment from the settlement.</li>
+<li><strong>Payback claims:</strong> health plans, Medicare/Medicaid or disability insurers may claim reimbursement — amounts are often negotiable.</li></ul>
+<div id="out" class="hidden mt-6 pt-6 border-t border-slate-200"><div class="bg-blue-50 rounded-xl p-5 border border-blue-200 text-center"><span class="text-xs font-bold text-blue-800 uppercase tracking-wider">Estimated amount you keep</span><div id="total" class="text-3xl font-extrabold text-blue-900 my-3">$0</div><div id="detail" class="text-xs text-slate-600 space-y-1"></div></div></div>
+</div></div></section>
+<section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 mb-12 space-y-5">
+<h2 class="text-2xl font-bold text-slate-900">Worked example</h2>
+<p class="text-slate-600 leading-relaxed">A $60,000 settlement with a one-third contingency fee, $1,200 in case costs, $8,500 in medical liens and a $4,200 health-plan payback claim:</p>
+<div class="overflow-x-auto"><table class="w-full text-sm border border-slate-200"><tbody>
+<tr><td class="p-3 border-b border-slate-100">Gross settlement</td><td class="p-3 border-b border-slate-100">$60,000</td></tr>
+<tr><td class="p-3 border-b border-slate-100">Attorney fee (33.3%)</td><td class="p-3 border-b border-slate-100">−$19,980</td></tr>
+<tr><td class="p-3 border-b border-slate-100">Case costs</td><td class="p-3 border-b border-slate-100">−$1,200</td></tr>
+<tr><td class="p-3 border-b border-slate-100">Medical liens</td><td class="p-3 border-b border-slate-100">−$8,500</td></tr>
+<tr><td class="p-3 border-b border-slate-100">Payback claim</td><td class="p-3 border-b border-slate-100">−$4,200</td></tr>
+<tr><td class="p-3"><strong>You keep</strong></td><td class="p-3"><strong>$26,120</strong> (about 44% of the headline)</td></tr></tbody></table></div>
+<p class="text-slate-600 leading-relaxed">That gap is normal, not a sign something went wrong — but it is exactly why offers should be compared on net, not gross. A $65,000 offer with $15,000 of liens can leave you less than a $60,000 offer after lien reductions.</p>
+<h2 class="text-2xl font-bold text-slate-900 pt-2">Before you accept</h2>
+<ul class="list-disc pl-6 space-y-2 text-slate-600 leading-relaxed">
+<li>Ask for a written settlement statement listing every deduction — our <a class="text-blue-600 underline" href="../guides/reading-a-settlement-statement">guide to reading one</a> shows what to check.</li>
+<li>Ask whether liens and payback claims have been negotiated down; reductions go straight to your pocket.</li>
+<li>Confirm whether the fee is calculated on the gross amount or after costs — on $60,000 the difference is real money.</li>
+<li>Taxes: damages for physical injury are generally excluded from federal income tax, but punitive damages and interest can be taxable. The IRS explains the rules in <a class="text-blue-600 underline" href="https://www.irs.gov/government-entities/tax-implications-of-settlements-and-judgments" rel="noopener">Tax implications of settlements and judgments</a>.</li>
+<li>Not sure the gross offer is fair? Compare it with our <a class="text-blue-600 underline" href="../#calculator">settlement calculator</a> and the <a class="text-blue-600 underline" href="../guides/medical-bills-in-a-settlement">medical bills guide</a>.</li></ul>
+</section>
+<section class="border border-slate-200 bg-slate-100 rounded-xl p-6"><h2 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-2">Educational information, not legal advice</h2><p class="text-sm text-slate-600 leading-relaxed">General educational estimate only, based on the figures you enter. Your fee agreement and lien documents control the real deductions.</p></section>
+</main>
+<footer class="bg-white border-t border-slate-200 py-8"><div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-sm text-slate-500"><div class="mb-4 sm:mb-0">&copy; 2026 ClaimValueCalc.com</div><div class="flex flex-wrap gap-x-6 gap-y-2"><a href="./">Calculators</a><a href="../guides/">Guides</a><a href="../methodology">Methodology</a><a href="../privacy">Privacy</a><a href="../about">About</a><a href="../contact">Contact</a><a href="../terms">Terms</a><a href="../disclaimer">Disclaimer</a></div></div></footer>
+<script>function v(id){return Math.max(0,parseFloat(document.getElementById(id).value)||0)}function m(n){return '$'+Math.round(n).toLocaleString()}
+function calc(){var g=v('gross');if(g<=0){alert('Enter the gross settlement amount.');return}var fee=g*Math.min(100,v('fee'))/100,c=v('costs'),l=v('liens'),p=v('payback'),o=v('other'),net=g-fee-c-l-p-o;
+document.getElementById('total').textContent=m(Math.max(0,net));
+document.getElementById('detail').innerHTML='<p>Gross settlement: <strong>'+m(g)+'</strong></p><p>Attorney fee: <strong>-'+m(fee)+'</strong></p><p>Case costs: <strong>-'+m(c)+'</strong></p><p>Medical liens: <strong>-'+m(l)+'</strong></p><p>Payback claims: <strong>-'+m(p)+'</strong></p><p>Other: <strong>-'+m(o)+'</strong></p><p>You keep about <strong>'+Math.max(0,Math.round(net/g*100))+'%</strong> of the headline amount.</p>'+(net<0?'<p><strong>Warning:</strong> deductions exceed the offer — do not sign until liens are reduced or the offer rises.</p>':'');
+var out=document.getElementById('out');out.classList.remove('hidden');out.scrollIntoView({behavior:'smooth',block:'nearest'});}</script>
+</body></html>

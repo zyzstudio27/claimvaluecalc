@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Methodology and Sources: How Our Calculators Work | ClaimValueCalc</title>
+<meta name="description" content="Exactly how ClaimValueCalc's settlement, lost wages, net payout and diminished value calculators work, their assumptions and limits, and the official sources behind them.">
+<link rel="canonical" href="https://claimvaluecalc.com/methodology">
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="styles.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7541630033634297" crossorigin="anonymous"></script></head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+<nav class="bg-white border-b border-slate-200 sticky top-0 z-50"><div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex justify-between h-20"><div class="flex items-center"><a href="./"><img src="logo.svg" alt="ClaimValueCalc" class="h-14 w-auto"></a></div><div class="hidden sm:flex sm:items-center sm:space-x-8"><a href="./#calculator" class="text-slate-600 hover:text-blue-600 font-medium">Settlement Calculator</a><a href="calculators/" class="text-slate-600 hover:text-blue-600 font-medium">All Calculators</a><a href="guides/" class="text-slate-600 hover:text-blue-600 font-medium">Guides</a><a href="about" class="text-slate-600 hover:text-blue-600 font-medium">About</a><a href="contact" class="text-slate-600 hover:text-blue-600 font-medium">Contact</a></div></div></div></nav>
+<main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex-grow w-full">
+<h1 class="text-4xl font-extrabold text-slate-900 mb-4">Methodology and Sources</h1>
+<p class="text-lg text-slate-600 leading-relaxed max-w-3xl mb-2">ClaimValueCalc is an educational estimating tool, not a law firm. We do not claim legal credentials, we do not review individual cases, and no calculator here predicts what an insurer or a court will do. What we do instead is show every formula, so you can check the arithmetic and judge the assumptions yourself.</p>
+<p class="text-sm text-slate-500 mb-8">Last updated December 24, 2026.</p>
+<section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 mb-8 space-y-4">
+<h2 class="text-2xl font-bold text-slate-900">1. Settlement calculator</h2>
+<p class="text-slate-600 leading-relaxed"><strong>Formula:</strong> pain and suffering = medical bills × severity multiplier (1.5 minor, 2.5 moderate, 4 severe, 5 catastrophic). Gross value = medical bills + lost wages + property damage + pain and suffering. The gross value is reduced by your fault percentage, then shown as a ±15% range.</p>
+<ul class="list-disc pl-6 space-y-2 text-slate-600 leading-relaxed">
+<li>The multiplier method is a common rule of thumb in claim evaluation, not a law. Real valuations also weigh liability evidence, treatment gaps, permanency, venue and policy limits.</li>
+<li>Applying the multiplier to medical bills only (not to all losses) keeps the estimate conservative and auditable.</li>
+<li>Fault is capped at 50% in the tool. Some states bar recovery above 50% fault, and a few bar it with any fault at all.</li>
+<li>Policy limits, future medical costs and future earning losses are excluded unless you add them to the inputs.</li></ul>
+</section>
+<section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 mb-8 space-y-4">
+<h2 class="text-2xl font-bold text-slate-900">2. Lost wages calculator</h2>
+<p class="text-slate-600 leading-relaxed"><strong>Formula:</strong> (hourly rate × regular hours missed) + (hourly rate × 1.5 × overtime hours missed) + lost tips/commissions/bonuses − income already replaced. It measures past, documented income loss in gross terms. It does not value future lost earning capacity, which needs medical and vocational evidence. Employer payroll records are the backbone of proof; the U.S. Department of Labor describes the records employers must keep at <a class="text-blue-600 underline" href="https://www.dol.gov/node/21816" rel="noopener">dol.gov — Recordkeeping and Reporting</a>.</p>
+</section>
+<section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 mb-8 space-y-4">
+<h2 class="text-2xl font-bold text-slate-900">3. Net settlement payout calculator</h2>
+<p class="text-slate-600 leading-relaxed"><strong>Formula:</strong> gross settlement − attorney fee (your entered percentage of gross) − case costs − medical liens − payback claims − other deductions. Your signed fee agreement controls whether the fee is taken before or after costs; the tool assumes the common gross-first approach and says so. On taxes, the IRS explains that damages on account of personal physical injury are generally excluded from income under IRC §104(a)(2), while punitive damages and interest may be taxable: <a class="text-blue-600 underline" href="https://www.irs.gov/government-entities/tax-implications-of-settlements-and-judgments" rel="noopener">IRS — Tax implications of settlements and judgments</a>.</p>
+</section>
+<section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 mb-8 space-y-4">
+<h2 class="text-2xl font-bold text-slate-900">4. Diminished value calculator</h2>
+<p class="text-slate-600 leading-relaxed"><strong>Formula:</strong> if you enter a post-repair value, loss = pre-accident value − post-repair value. Otherwise, loss = pre-accident value × severity percentage (5% minor to 20% severe) × mileage factor (1.0 under 20,000 miles, stepping down to 0.2 at 100,000+), shown as a ±15% range. This is a transparent approximation for negotiation preparation, not an appraisal and not any insurer's proprietary formula. For policy basics, deductibles and coverage types, see the National Association of Insurance Commissioners' consumer guide: <a class="text-blue-600 underline" href="https://content.naic.org/sites/default/files/consumer-auto-shopping-tool.pdf" rel="noopener">NAIC — A Shopping Tool for Auto Insurance (PDF)</a>. Your state insurance department is the authority for rules in your state.</p>
+</section>
+<section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 mb-8 space-y-4">
+<h2 class="text-2xl font-bold text-slate-900">What we deliberately do not do</h2>
+<ul class="list-disc pl-6 space-y-2 text-slate-600 leading-relaxed">
+<li>We do not present estimates as guarantees, averages from real verdicts, or insurer data. We have no access to insurers' internal valuations.</li>
+<li>We do not invent author credentials. Content is written as general educational material and checked against the official sources linked above.</li>
+<li>We do not collect the figures you type into the calculators; the math runs in your browser.</li>
+<li>State law varies on fault rules, deadlines, damage caps and diminished value. Anything state-specific here is flagged as general information.</li></ul>
+<p class="text-slate-600 leading-relaxed">Found an error or a source that has moved? Tell us via the <a class="text-blue-600 underline" href="contact">contact page</a> and we will correct it. Background reading: <a class="text-blue-600 underline" href="guides/how-claims-are-calculated">how claims are calculated</a>, <a class="text-blue-600 underline" href="guides/comparative-fault">comparative fault</a>, <a class="text-blue-600 underline" href="guides/deadlines-by-state">filing deadlines</a>.</p>
+</section>
+<section class="border border-slate-200 bg-slate-100 rounded-xl p-6"><h2 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-2">Educational information, not legal advice</h2><p class="text-sm text-slate-600 leading-relaxed">Nothing on this site is legal, medical or financial advice, and using it does not create an attorney-client relationship. For advice on your situation, consult a licensed professional in your state.</p></section>
+</main>
+<footer class="bg-white border-t border-slate-200 py-8"><div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-sm text-slate-500"><div class="mb-4 sm:mb-0">&copy; 2026 ClaimValueCalc.com</div><div class="flex flex-wrap gap-x-6 gap-y-2"><a href="calculators/">Calculators</a><a href="guides/">Guides</a><a href="privacy">Privacy</a><a href="about">About</a><a href="contact">Contact</a><a href="terms">Terms</a><a href="disclaimer">Disclaimer</a></div></div></footer>
+</body></html>
