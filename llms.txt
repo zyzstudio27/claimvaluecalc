@@ -1,0 +1,16 @@
+# ClaimValueCalc
+
+> Free U.S. personal injury claim calculators and plain-English guides. Results are educational estimates, not legal advice and not a promise of any settlement.
+
+## Calculators
+- [Personal injury settlement calculator](https://claimvaluecalc.com/)
+- [Lost wages calculator](https://claimvaluecalc.com/calculators/lost-wages-calculator)
+- [Net settlement calculator](https://claimvaluecalc.com/calculators/net-settlement-calculator)
+- [Diminished value calculator](https://claimvaluecalc.com/calculators/diminished-value-calculator)
+
+## Guides and trust pages
+- [All guides](https://claimvaluecalc.com/guides/)
+- [How claims are calculated](https://claimvaluecalc.com/guides/how-claims-are-calculated)
+- [Methodology and sources](https://claimvaluecalc.com/methodology)
+- [About ClaimValueCalc](https://claimvaluecalc.com/about)
+- [Contact](https://claimvaluecalc.com/contact)
